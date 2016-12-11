@@ -8,9 +8,11 @@ Here you will find all the available documentation related to the construction a
 1. [Extraction process I - Initialization][init]
 1. [Extraction process II - Getting logged events][get-events]
 1. [Extraction process III - Processing event data][process-events]
+1. [Extraction process IV - Storing reports on GitHub][github_store]
 
 <!-- Links -->
 [basic]: https://github.com/VertNet/usagestats/wiki/Basic-Usage
 [init]: https://github.com/VertNet/usagestats/wiki/1.-Initialization
 [get-events]: https://github.com/VertNet/usagestats/wiki/2.-Getting-logged-events
 [process-events]: https://github.com/VertNet/usagestats/wiki/3.-Processing-event-data
+[github-store]: https://github.com/VertNet/usagestats/wiki/4.-Storing-reports-on-GitHub
