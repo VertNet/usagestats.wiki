@@ -55,7 +55,7 @@ curl -i -X POST -d "" http://tools-usagestats.vertnet-portal.appspot.com/admin/s
 <a name="repository-name-consistency-check"></a>
 ## Repository name consistency check
 
-Needed to ensure consistency and proper functioning. Resource repositories on GitHub must be properly and uniquely referenced to in the CartoDB registry table. Otherwise, the application won't be able to adequately store the report or send a notification issue.
+Needed to ensure consistency and proper functioning. Resource repositories on GitHub must be properly and uniquely referenced in the Carto registry table (resource_staging). Otherwise, the application won't be able to adequately store the report or send a notification issue.
 
 Family: `admin/tools`
 
@@ -89,7 +89,7 @@ Parameters (**bold** means mandatory):
 - `testing`: true/false, whether or not use the `jotegui/statReports` testing repository instead of actual publishers' ones to store reports and send issues. Defaults to False
 - `github_store`: true/false, whether or not store a txt version of the reports on the publishers' (or the testing) GitHub repositories. Defaults to False
 - `github_issue`: true/false, whether or not create a new issue to notify of the report on the publishers' (or the testing) GitHub repositories. Defaults to False
-- `table_name`: Name of the CartoDB table to query in order to extract usage data. Defaults to `query_log_master`. *Note*: time-constraints will **not** be applied if a table name is provided here (unless it's the same as the default value). Therefore, the table with the given name **must exist and must have all and nothing but the needed records**.
+- `table_name`: Name of the Carto table to query in order to extract usage data. Defaults to `query_log_master`. *Note*: time-constraints will **not** be applied if a table name is provided here (unless it's the same as the default value). Therefore, the table with the given name **must exist and must have all and nothing but the needed records**.
 
 <a name="examples-for-april-2016-usage"></a>
 ### Examples for April 2016 usage
