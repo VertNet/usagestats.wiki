@@ -135,7 +135,7 @@ Let's assume you forgot to call the `datasets` setup process and launched the ma
 * `init` would end successfully
 * `get_events` would end successfully, extracting the events to parse
 * `process_events` would end successfully, storing the reports in the datastore
-* `github_store` would **fail** eventually, when trying to get info from a dataset that is not in the datastore. The process will halt here.
+* `github_store` would **fail** eventually, when trying to get info from a dataset that is not in the datastore. The process will halt here. NOTE: As of 2018-10-11, gbifdatasetids found in the logs but not found in the data store are skipped with the Report entities' 'stored' property set to True. This is to avoid endless loops when an incorrect gbifdatasetid was actually stored in the logs and will never appear in the Dataset Entity list. 
 
 At this point, you have all reports in the datastore, some of them with the `stored` property set to `True` and others (the ones after and including the one that failed) set to `False`, and all of them with the `issue_sent` property set to `False` (since this process did not execute yet). The correct way to proceed is as follows:
 
