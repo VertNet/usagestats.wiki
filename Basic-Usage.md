@@ -84,12 +84,12 @@ Method: `POST`
 
 Parameters (**bold** means mandatory):
 
-- **`period`**: YYYYMM of the period to process (*i.e.*, the month for which we want to calculate usage stats). For example, 201603 for March 2016 usage stats.
-- `force`: true/false, whether to override existing data for the given period. Default is `false`.
-- `testing`: true/false, whether to use the testing repository (`VertNet/statReports`) instead of those for the data publishers to store reports and send issues. Default is `false`.
-- `github_store`: true/false, whether to store a txt version of the reports on GitHub. Default is `false`.
-- `github_issue`: true/false, whether to create a GitHub issue to notify that and where the stats for this period are available. Default is `false`.
-- `table_name`: Name of the Carto table to query to extract usage data. Default is `query_log_master`. *Note*: If `table_name` is provided, no time constraints will be applied to the content of the resulting reports unless the table name is the same as the default. Therefore, the table with the given name **must contain all and nothing but the records for the reporting period**.
+- **`period`**: the period to process (*i.e.*, the month tocalculate) in the format 'YYYYMM'. For example, `period=201811` for November 2018 usage statistics.
+- `force`: true/false, override existing data for the given period. Defaults to False.
+- `testing`: true/false, use the `VertNet/statReports` testing repository instead of the repositories of the publishers to store reports and send issues. Defaults to False.
+- `github_store`: true/false, store txt versions of the reports in GitHub repositories. Defaults to False.
+- `github_issue`: true/false, create new issues in GitHub to notify of report availability. Defaults to False.
+- `table_name`: the name of the Carto table to query in order to extract usage data. Defaults to `query_log_master`. **Note**: If `table_name` is provided, no time constraints will be applied to the content of the resulting reports unless the table name is the same as the default. Therefore, the table with the given name must contain all and nothing but the records for the reporting period.**.
 
 <a name="examples-for-april-2016-usage"></a>
 ### Examples for April 2016 usage
