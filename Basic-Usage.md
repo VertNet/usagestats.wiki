@@ -89,7 +89,7 @@ Parameters (**bold** means mandatory):
 - `testing`: true/false, use the `VertNet/statReports` testing repository instead of the repositories of the publishers to store reports and send issues. Defaults to False.
 - `github_store`: true/false, store txt versions of the reports in GitHub repositories. Defaults to False.
 - `github_issue`: true/false, create new issues in GitHub to notify of report availability. Defaults to False.
-- `table_name`: the name of the Carto table to query in order to extract usage data. Defaults to `query_log_master`. **Note**: If `table_name` is provided, no time constraints will be applied to the content of the resulting reports unless the table name is the same as the default. Therefore, the table with the given name must contain all and nothing but the records for the reporting period.**.
+- `table_name`: the name of the Carto table to query in order to extract usage data. Defaults to `query_log_master`. **Note**: If `table_name` is provided, no time constraints will be applied to the content of the resulting reports unless the table name is the same as the default. Therefore, the table with the given name must contain all and nothing but the records for the reporting period.
 
 <a name="examples-for-april-2016-usage"></a>
 ### Examples for April 2016 usage
