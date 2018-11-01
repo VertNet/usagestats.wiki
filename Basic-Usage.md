@@ -171,7 +171,7 @@ Parameters (**bold** means mandatory):
 #### Storing reports on GitHub with no issue generation
 
 ```sh
-curl -i -X POST -d "period=201604&" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/github_store
+curl -i -X POST -d "period=201604" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/github_store
 ```
 
 <a name="github_issue_generation"></a>
@@ -193,5 +193,5 @@ Parameters (**bold** means mandatory):
 #### Creating issues on GitHub for stored reports
 
 ```sh
-curl -i -X POST -d "period=201604&" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/github_issue
+curl -i -X POST -d "period=201604" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/github_issue
 ```
