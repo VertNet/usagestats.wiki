@@ -8,7 +8,7 @@ Basic Usage
     1. [Example:](#example)
 3. [Repository name consistency check](#repository-name-consistency-check)
 4. [Manual calculation of stats for a month](#manual-calculation-of-stats-for-a-month)
-    1. [Examples for April 2016 usage](#examples-for-april-2016-usage)
+    1. [Examples for April 2012 usage](#examples-for-april-2012-usage)
         1. [Default usage: No override, no testing, no GitHub processing](#default-usage-no-override-no-testing-no-github-process)
         2. [Overriding an existing period](#overriding-an-existing-period)
         3. [Storing on GitHub and sending notification issue](#storing-on-github-and-sending-notification-issue)
@@ -95,21 +95,21 @@ Parameters (**bold** means mandatory):
 - `github_issue`: true/false, create new issues in GitHub to notify of report availability. Defaults to False.
 - `table_name`: the name of the Carto table to query in order to extract usage data. Defaults to `query_log_master`. **Note**: If `table_name` is provided, no time constraints will be applied to the content of the resulting reports unless the table name is the same as the default. Therefore, the table with the given name must contain all and nothing but the records for the reporting period.
 
-<a name="examples-for-april-2016-usage"></a>
-### Examples for April 2016 usage
+<a name="examples-for-april-2012-usage"></a>
+### Examples for April 2012 usage
 
 <a name="default-usage-no-override-no-testing-no-github-process"></a>
 #### Default usage: No override, no testing, no GitHub processing
 
 ```sh
-curl -i -X POST -d "period=201604" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/init
+curl -i -X POST -d "period=201204" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/init
 ```
 
 <a name="overriding-an-existing-period"></a>
 #### Overriding an existing period
 
 ```sh
-curl -i -X POST -d "period=201604&force=true" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/init
+curl -i -X POST -d "period=201204&force=true" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/init
 ```
 
 <a name="storing-on-github-and-sending-notification-issue"></a>
@@ -123,7 +123,7 @@ curl -i -X POST -d "period=201604&github_store=true&github_issue=true" http://to
 #### Using a custom table
 
 ```sh
-curl -i -X POST -d "period=201604&table_name=query_log_201604" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/init
+curl -i -X POST -d "period=201204&table_name=query_log_201204" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/init
 ```
 
 <a name="restart-after-failure"></a>
@@ -171,7 +171,7 @@ Parameters (**bold** means mandatory):
 #### Storing reports on GitHub with no issue generation
 
 ```sh
-curl -i -X POST -d "period=201604" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/github_store
+curl -i -X POST -d "period=201204" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/github_store
 ```
 
 <a name="github_issue_generation"></a>
@@ -193,5 +193,5 @@ Parameters (**bold** means mandatory):
 #### Creating issues on GitHub for stored reports
 
 ```sh
-curl -i -X POST -d "period=201604" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/github_issue
+curl -i -X POST -d "period=201204" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/github_issue
 ```
