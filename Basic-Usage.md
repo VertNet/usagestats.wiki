@@ -13,8 +13,12 @@ Basic Usage
         2. [Overriding an existing period](#overriding-an-existing-period)
         3. [Storing on GitHub and sending notification issue](#storing-on-github-and-sending-notification-issue)
         4. [Using a custom table](#using-a-custom-table)
-2. [Restart after failure](#restart-after-failure)
-    3. [Scenario 1, failed in the middle of storing issues on GitHub](#scenario-1-failed-in-the-middle-of-storing-issues-on-github)
+5. [Restart after failure](#restart-after-failure)
+    1. [Scenario 1, failed in the middle of storing issues on GitHub](#scenario-1-failed-in-the-middle-of-storing-issues-on-github)
+6. [Manual storing of report files on GitHub](#github_report_storing)
+7. [Creating issues on GitHub for stored reports](#normal_github_issues_for_period)
+<a name="github_report_storing"></a>
+## Manual storing of report files on GitHub
 
 <!-- /MarkdownTOC -->
 
@@ -26,7 +30,7 @@ Base URL: `http://<version>.tools-usagestats.vertnet-portal.appspot.com/`
 Currently available versions:
 
 * `prod`
-* `dev`
+* `dev` (not deployed)
 
 How to build URLs properly:
 
@@ -84,7 +88,7 @@ Method: `POST`
 
 Parameters (**bold** means mandatory):
 
-- **`period`**: the period to process (*i.e.*, the month tocalculate) in the format 'YYYYMM'. For example, `period=201811` for November 2018 usage statistics.
+- **`period`**: the period to process (*i.e.*, the month to calculate) in the format 'YYYYMM'. For example, `period=201811` for November 2018 usage statistics.
 - `force`: true/false, override existing data for the given period. Defaults to False.
 - `testing`: true/false, use the `VertNet/statReports` testing repository instead of the repositories of the publishers to store reports and send issues. Defaults to False.
 - `github_store`: true/false, store txt versions of the reports in GitHub repositories. Defaults to False.
@@ -147,4 +151,47 @@ At this point, you have all reports in the datastore, some of them with the `sto
 
 The task will restart from the `github_store` endpoint and will process only those reports with `store = False`. After that, it will continue as usual depending on the value of the `github_issue` variable.
 
-The `github_store` endpoint now also has an optional parameter `gbifdatasetid` which will allow processing of just one resource.
+<a name="github_report_storing"></a>
+## Manual storing of report files on GitHub
+
+Family: `admin/parser`
+
+Command: `github_store`
+
+Method: `POST`
+
+Parameters (**bold** means mandatory):
+
+- **`period`**: the period to process (*i.e.*, the month to calculate) in the format 'YYYYMM'. For example, `period=201811` for November 2018 usage statistics.
+- `testing`: true/false, use the `VertNet/statReports` testing repository instead of the repositories of the publishers to store reports and send issues. Defaults to False.
+- `github_issue`: true/false, create new issues in GitHub to notify of report availability. Defaults to False.
+- `gbifdatasetid`: process the one resource with the given gbifdatasetid
+
+<a name="normal_github_reports_for_period"></a>
+#### Storing reports on GitHub with no issue generation
+
+```sh
+curl -i -X POST -d "period=201604&" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/github_store
+```
+
+<a name="github_issue_generation"></a>
+## Manual creation of GitHub issues
+
+Family: `admin/parser`
+
+Command: `github_issue`
+
+Method: `POST`
+
+Parameters (**bold** means mandatory):
+
+- **`period`**: the period to process (*i.e.*, the month to calculate) in the format 'YYYYMM'. For example, `period=201811` for November 2018 usage statistics.
+- `testing`: true/false, use the `VertNet/statReports` testing repository instead of the repositories of the publishers to store reports and send issues. Defaults to False.
+- `gbifdatasetid`: process the one resource with the given gbifdatasetid
+
+<a name="normal_github_issues_for_period"></a>
+#### Creating issues on GitHub for stored reports
+
+```sh
+curl -i -X POST -d "period=201604&" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/github_issue
+```
