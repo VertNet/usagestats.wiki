@@ -119,6 +119,8 @@ curl -i -X POST -d "period=201204&force=true" http://tools-usagestats.vertnet-po
 <a name="storing-on-github-and-sending-notification-issue"></a>
 #### Storing on GitHub and sending notification issue
 
+NOTE: This one does not correctly pass the period on to the github_storage step. Do init, github_store and github_issue separately.
+
 ```sh
 curl -i -X POST -d "period=201604&github_store=true&github_issue=true" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/init
 ```
