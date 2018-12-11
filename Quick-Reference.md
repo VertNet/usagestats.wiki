@@ -17,7 +17,7 @@ http://tools-usagestats.vertnet-portal.appspot.com/admin/tools/repo_checker
 Note: Not fully tested. Only step-wise processing has been tested so far.
 Example:
 ```sh
-curl -i -X POST -d "period=201604&github_store=true&github_issue=true" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/init
+curl -i -X POST -d "period=201204&github_store=true&github_issue=true" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/init
 ```
 
 #### Default usage: Initialize a new period. No override, no testing, no GitHub processing
@@ -35,11 +35,11 @@ curl -i -X POST -d "period=201204&force=true" http://tools-usagestats.vertnet-po
 ## 4) Manual processing after Initialize step
 ### If there has been a failure in GetEvents. Example:
 ```sh
-curl -i -X POST -d "period=201811" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/get_events
+curl -i -X POST -d "period=201204" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/get_events
 ```
 ### If there has been a failure in ProcessEvent. Example:
 ```sh
-curl -i -X POST -d "period=201811" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/process_events
+curl -i -X POST -d "period=201204" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/process_events
 ```
 ### To run the GitHub reports generation step. Example:
 ```sh
