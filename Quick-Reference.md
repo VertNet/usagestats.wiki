@@ -1,5 +1,9 @@
-# Logging
+## Logging
 https://console.cloud.google.com/logs/viewer?project=vertnet-portal&minLogLevel=0&expandAll=false&resource=gae_app%2Fmodule_id%2Ftools-usagestats&dateRangeUnbound=forwardInTime&logName=projects%2Fvertnet-portal%2Flogs%2Fappengine.googleapis.com%252Frequest_log
+## Entities
+https://console.cloud.google.com/datastore/entities;kind=Period;ns=__$DEFAULT$__/query/kind?project=vertnet-portal
+## Task Queue
+https://console.cloud.google.com/cloudtasks/queue/usagestatsqueue?project=vertnet-portal
 
 ## 1) Update Dataset entity information by querying Carto registry in table resource_staging
 https://github.com/VertNet/usagestats/blob/master/admin/setup/DatasetsSetup.py
