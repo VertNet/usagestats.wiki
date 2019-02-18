@@ -25,7 +25,7 @@ Basic Usage
 <a name="overview"></a>
 ## Overview
 
-The usagestats service is customarily turned off to avoid abuse and keep usage costs down. The service can be managed at 
+The usagestats service can be turned off to avoid abuse and keep usage costs down. The service can be managed at 
 
 https://console.cloud.google.com/appengine/versions?project=vertnet-portal&serviceId=tools-usagestats&versionssize=50
 
