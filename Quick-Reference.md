@@ -18,7 +18,7 @@ http://tools-usagestats.vertnet-portal.appspot.com/admin/tools/repo_checker
 ```
 ## 3) Initialize stats or run full stats process
 #### Full processing run, storing on GitHub and sending notification issues
-Note: Not fully tested. Only step-wise processing has been tested so far.
+****Note****: Does not pass test of running to completion without errors. Only step-wise processing has been tested so far.
 Example:
 ```sh
 curl -i -X POST -d "period=201204&github_store=true&github_issue=true" http://tools-usagestats.vertnet-portal.appspot.com/admin/parser/init
