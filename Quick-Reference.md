@@ -11,7 +11,7 @@ https://github.com/VertNet/usagestats/blob/master/admin/setup/DatasetsSetup.py
 curl -i -X POST -d "" http://tools-usagestats.vertnet-portal.appspot.com/admin/setup/datasets
 ```
 
-## 2) Check that the GitHub repositories reference in the table resource_staging actually exist
+## 2) Check that the GitHub repositories referenced in the table resource_staging actually exist
 https://github.com/VertNet/usagestats/blob/master/admin/tools/RepoChecker.py
 ```sh
 http://tools-usagestats.vertnet-portal.appspot.com/admin/tools/repo_checker
